@@ -115,6 +115,11 @@ echo -e "${GREEN}============================================${NC}"
 echo -e "${GREEN}  Setup complete!${NC}"
 echo -e "${GREEN}============================================${NC}"
 echo
+echo " Default account created!"
+echo
+echo " User     : admin2@corp.pt"
+echo " Password : 123"
+echo 
 echo "  Start the backend:"
 echo "    cd backend && ../backend-venv/bin/python main.py"
 echo

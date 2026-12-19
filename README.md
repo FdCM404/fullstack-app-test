@@ -62,6 +62,6 @@ The main tables are:
     - `equipment_change_history`
     - `maintenance`
 
-To initialise the database and create the default administrator, run:
+If no default user was created, to initialise the database and create the default administrator, run:
 
     - `backend-venv/bin/python adminCreate.py`
