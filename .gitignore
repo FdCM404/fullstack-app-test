@@ -45,7 +45,7 @@ instance/
 .env.*
 
 # Sensitive / credentials
-adminCreate.py
+# adminCreate.py
 
 # Lock files & config (regenerated on install)
 package.json
