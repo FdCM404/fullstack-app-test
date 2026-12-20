@@ -65,3 +65,7 @@ The main tables are:
 If no default user was created, to initialise the database and create the default administrator, run:
 
     - `backend-venv/bin/python adminCreate.py`
+
+To run the tests you need to run the command:
+
+    - `backend-venv/bin/python backend/tests/test_sgei_uc1_uc5.py`

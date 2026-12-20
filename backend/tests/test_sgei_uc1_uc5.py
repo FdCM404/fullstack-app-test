@@ -271,7 +271,7 @@ class UC5EquipmentManagementTests(SGEIUseCaseTest):
         )
         self.assert_response_status(confirmed_response, 200)
         self.verbose("Confirmando que o equipamento foi removido da base em memoria.")
-        backend-venv/bin/python backend/main.py        self.assertIsNone(db.session.get(Equipment, equipment_id))
+        self.assertIsNone(db.session.get(Equipment, equipment_id))
 
 
 TEST_OPTIONS = [
