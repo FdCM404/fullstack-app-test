@@ -313,6 +313,7 @@ def create_equipment():
         db.session.add(new_equipment)
         db.session.commit()
     except Exception as e:
+        db.session.rollback()
         return jsonify({"message": str(e)}), HTTPStatus.BAD_REQUEST
 
     return jsonify({"message": "Equipment created!"}), HTTPStatus.CREATED
@@ -628,6 +629,7 @@ def create_maintenance():
         db.session.add(new_maintenance)
         db.session.commit()
     except Exception as e:
+        db.session.rollback()
         return jsonify({"message": str(e)}), HTTPStatus.BAD_REQUEST
 
     return jsonify({"message": "Maintenance record created!"}), HTTPStatus.CREATED
