@@ -1,71 +1,49 @@
-# Run the script "setup.sh" to run the app. What does it do?
+# SGEI - Equipment Management
 
-#### Installs python
+Web application for managing contacts, network equipment, maintenance records and reports. The frontend uses React and Vite; the backend uses Flask and SQLite.
 
-    - `sudo apt install python3`
+## Requirements
 
-#### Installs nvm and nodejs
+- Python 3, `pip` and the `venv` module
+- Node.js and npm
+- Bash
 
-    - `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash`
-    - `nvm --version`
-    - `nvm install node`
-    - `node --version`
+Install these tools before running the setup script. On Debian or WSL, Python tools can be installed with:
 
-#### Creates react app
+    sudo apt install python3 python3-venv python3-pip
 
-    - `npm create vite@latest frontend -- --template react`
+Install Node.js and npm using your preferred method.
 
-#### Creates Virtual Environment for backend
+## Setup
 
-    - `python3 -m venv backend-venv`
-    - `source backend-venv/bin/activate`
+From the project root, run:
 
-#### Installs Flask, FlaskORM (Object Relational Mapping) and other frontend needs
+    ./setup.sh
 
-    - `pip3 install Flask`
-    - `pip3 install Flask-SQLAlchemy` # (map the entries in SQL into a Python Object so we can operate on them)
-    - `pip3 install flask-cors` # (cross origin requests)
-    - `npm install react-router-dom`
+The script creates the Python virtual environment, installs backend and frontend dependencies, initializes the SQLite database and creates the initial administrator account. It prints the account details when setup finishes.
 
-#### Runs Backend + FrontEnd
+## Run the application
 
-    - `backend-venv/bin/python backend/main.py`
+Start the backend in one terminal:
 
-    ...and on another terminal:
+    cd backend
+    ../backend-venv/bin/python main.py
 
-    - `cd frontend && npm run dev`
+Start the frontend in a second terminal:
 
-#### Runs the automated tests
+    cd frontend
+    npm run dev
 
-The tests for UC1 and UC5 use `app.test_client()` and an isolated SQLite database with `sqlite:///:memory:`. The test data is removed after each test and does not affect the application's real database.
+Open the frontend at `http://localhost:5173`. The frontend sends API requests to the Flask backend at `http://127.0.0.1:5000`.
 
-    - `backend-venv/bin/python backend/tests/test_sgei_uc1_uc5.py`
+## Run the tests
 
-The test menu allows you to choose:
+From the project root, run:
 
-    - All tests
-    - All UC1 authentication tests
-    - All UC5 equipment management tests
-    - One individual test
+    backend-venv/bin/python backend/tests/test_sgei_all_ucs.py
 
-#### Database
+Use the menu to run all tests, the UC1 authentication tests, the UC5 equipment management tests, or one individual test. The tests use Flask's `app.test_client()` and a temporary SQLite database in memory; they do not change the application's database.
 
-The application uses SQLite with Flask-SQLAlchemy. The database file is stored at `backend/instance/mydatabase.db`.
+## Database
 
-The main tables are:
-
-    - `contact`
-    - `contact_access`
-    - `equipment`
-    - `equipment_location`
-    - `equipment_network`
-    - `equipment_change_history`
-    - `maintenance`
-
-If no default user was created, to initialise the database and create the default administrator, run:
-
-    - `backend-venv/bin/python adminCreate.py`
-
-To run the tests you need to run the command:
-
-    - `backend-venv/bin/python backend/tests/test_sgei_uc1_uc5.py`
+The application database is `backend/instance/mydatabase.db`. It stores contacts and permissions, equipment and its location/network details, equipment change history, and maintenance records.
